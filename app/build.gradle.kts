@@ -5,20 +5,30 @@ plugins {
 
 android {
     namespace = "com.srimad.bhagavadgita.offline"
-    compileSdk = 34
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.srimad.bhagavadgita.offline"
         minSdk = 24
-        targetSdk = 34
-        versionCode = 1
-        versionName = "1.0"
+        targetSdk = 36
+        versionCode = 3
+        versionName = "1.0.2"
+    }
+
+    signingConfigs {
+        create("release") {
+            storeFile = file("${project.rootDir}/keystore.jks")
+            storePassword = "gita_keystore_pass_123"
+            keyAlias = "gita_release_key"
+            keyPassword = "gita_keystore_pass_123"
+        }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
+            signingConfig = signingConfigs.getByName("release")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
